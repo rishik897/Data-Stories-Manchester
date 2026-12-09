@@ -1,0 +1,36 @@
+library(sandwich)
+library(lmtest)
+library(MASS)
+library(ggplot2)
+library(wooldridge)
+library(haven)
+library(data.table)
+library(dplyr)
+library(readxl)
+
+
+# Median
+data <- read_excel("pay.xlsx", sheet = "Median")
+View(data)
+
+ggplot(data, aes(x = Date)) + geom_line(aes(y = `Male Weekly Pay`, colour = "Men"), linewidth = 1) + 
+geom_line(aes(y = `Female Weekly Pay`, colour = "Women"), linewidth = 1) + 
+labs(title = "Weekly Pay in Manchester by Gender", x = "Year", y = "Median Weekly Pay (£)", colour = "Gender")
+
+
+ggplot(data, aes(x = Date)) + geom_line(aes(y = `Hourly Pay Male`, colour = "Men"), linewidth = 1) + 
+geom_line(aes(y = `Hourly Pay Female`, colour = "Women"), linewidth = 1) + 
+labs(title = "Hourly Pay in Manchester by Gender", x = "Year", y = "Median Hourly Pay (£)", colour = "Gender")
+
+# Mean
+data2 <- read_excel("pay.xlsx", sheet = "Mean")
+View(data2)
+
+ggplot(data2, aes(x = Date)) + 
+geom_line(aes(y = `Male Weekly Pay`, colour = "Men"), linewidth = 1) + 
+geom_line(aes(y = `Female Weekly Pay`, colour = "Women"), linewidth = 1) + 
+labs(title = "Weekly Pay in Manchester by Gender", x = "Year", y = "Mean Weekly Pay (£)", colour = "Gender")
+
+ggplot(data2, aes(x = Date)) + geom_line(aes(y = `Hourly Pay Male`, colour = "Men"), linewidth = 1) + 
+geom_line(aes(y = `Hourly Pay Female`, colour = "Women"), linewidth = 1) + 
+labs(title = "Hourly Pay in Manchester by Gender", x = "Year", y = "Mean Hourly Pay (£)", colour = "Gender")
